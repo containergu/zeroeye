@@ -1,5 +1,12 @@
 # Tent of Trials
 
+<p align="center">
+  <a href="https://github.com/lobster-trap/zeroeye/actions/workflows/diagnostic-build-log.yml"><img alt="Diagnostic build" src="https://img.shields.io/github/actions/workflow/status/lobster-trap/zeroeye/diagnostic-build-log.yml?branch=main&style=flat-square&label=diagnostic%20build"></a>
+  <a href="https://editorconfig.org/"><img alt="Code style: EditorConfig" src="https://img.shields.io/badge/code%20style-EditorConfig-fefefe?style=flat-square"></a>
+  <a href="#code-licenses"><img alt="License" src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-blue?style=flat-square"></a>
+  <a href="https://github.com/lobster-trap/zeroeye/search?l=typescript"><img alt="Top language" src="https://img.shields.io/github/languages/top/lobster-trap/zeroeye?style=flat-square"></a>
+</p>
+
 Trading and risk platform.
 
 ## Getting Started
