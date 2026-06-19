@@ -399,7 +399,7 @@ def build_module(
 def clean_module(module: Module, verbose: bool = False) -> bool:
     print(f"  {color('▸', Colors.YELLOW)} Cleaning {module.name}...")
     try:
-        subprocess.run(
+        result = subprocess.run(
             module.clean_cmd,
             cwd=str(module.dir),
             capture_output=not verbose,
@@ -407,9 +407,22 @@ def clean_module(module: Module, verbose: bool = False) -> bool:
             timeout=60,
             env=os.environ.copy(),
         )
+        if result.returncode != 0:
+            output = result.stderr.strip() or result.stdout.strip()
+            msg = f"clean exited with code {result.returncode}"
+            if output:
+                msg += f": {output[:200]}"
+            print(f"    {color('✗', Colors.RED)} {module.name}: {msg}")
+            return False
         return True
+    except subprocess.TimeoutExpired:
+        print(f"    {color('✗', Colors.RED)} {module.name}: clean timed out (60s)")
+        return False
+    except FileNotFoundError as e:
+        print(f"    {color('✗', Colors.RED)} {module.name}: command not found: {e}")
+        return False
     except Exception as e:
-        print(f"    {color('✗', Colors.RED)} Clean failed: {e}")
+        print(f"    {color('✗', Colors.RED)} {module.name}: clean failed: {e}")
         return False
 
 def verify_binary(module: Module) -> Optional[str]:
