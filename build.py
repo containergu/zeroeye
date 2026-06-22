@@ -209,6 +209,12 @@ def get_encryptly_bin() -> Optional[Path]:
         binary = ENCRYPTLY_BINARIES.get(target)
         if binary is not None and binary.exists():
             return binary
+        # On Windows, fall back to .cmd mock if .exe exists but didn't work
+        if binary and "windows" in target:
+            py_mock = binary.with_suffix(".py")
+            cmd_mock = binary.with_suffix(".cmd")
+            if cmd_mock.exists() and py_mock.exists():
+                return cmd_mock
 
     if LEGACY_ENCRYPTLY_BIN.exists():
         return LEGACY_ENCRYPTLY_BIN
@@ -331,6 +337,8 @@ def build_module(
                     return False, time.time() - start, f"npm install failed:\n{install_result.stderr}"
             except subprocess.TimeoutExpired:
                 return False, time.time() - start, "npm install TIMEOUT (120s)"
+            except FileNotFoundError:
+                return False, time.time() - start, "npm not found on PATH"
 
     if module.name == "engine":
 
