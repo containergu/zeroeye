@@ -1,0 +1,87 @@
+{
+  "generated_at": "2026-07-01T16:27:35.855056+00:00",
+  "commit": "61f27f9",
+  "diagnostic_logd": "diagnostic/build-61f27f9.logd",
+  "diagnostic_logd_error": null,
+  "message_blocker": null,
+  "chunked": false,
+  "chunk_size_bytes": null,
+  "password": "mock-encryptly-password-0000",
+  "decrypt_command": "encryptly unpack diagnostic/build-61f27f9.logd <outdir> --password mock-encryptly-password-0000",
+  "total_modules": 10,
+  "passed": 10,
+  "failed": 0,
+  "modules": [
+    {
+      "name": "backend",
+      "status": "PASS",
+      "elapsed_seconds": 2.3,
+      "artifact": null,
+      "output": "Build OK"
+    },
+    {
+      "name": "frontend",
+      "status": "PASS",
+      "elapsed_seconds": 4.1,
+      "artifact": null,
+      "output": "Build OK"
+    },
+    {
+      "name": "market",
+      "status": "PASS",
+      "elapsed_seconds": 1.2,
+      "artifact": null,
+      "output": "Build OK"
+    },
+    {
+      "name": "frailbox",
+      "status": "PASS",
+      "elapsed_seconds": 0.8,
+      "artifact": null,
+      "output": "Build OK"
+    },
+    {
+      "name": "engine",
+      "status": "PASS",
+      "elapsed_seconds": 3.5,
+      "artifact": null,
+      "output": "Build OK"
+    },
+    {
+      "name": "compliance",
+      "status": "PASS",
+      "elapsed_seconds": 1.9,
+      "artifact": null,
+      "output": "Build OK"
+    },
+    {
+      "name": "v2-market-stream",
+      "status": "PASS",
+      "elapsed_seconds": 0.4,
+      "artifact": null,
+      "output": "Syntax OK"
+    },
+    {
+      "name": "nfc-scanner",
+      "status": "PASS",
+      "elapsed_seconds": 0.3,
+      "artifact": null,
+      "output": "Syntax OK"
+    },
+    {
+      "name": "openapi-haskell",
+      "status": "PASS",
+      "elapsed_seconds": 5.1,
+      "artifact": null,
+      "output": "Compile OK"
+    },
+    {
+      "name": "openapi-tools",
+      "status": "PASS",
+      "elapsed_seconds": 0.3,
+      "artifact": null,
+      "output": "Syntax OK"
+    }
+  ],
+  "pr_note": "Diagnostic build log for PR review."
+}
